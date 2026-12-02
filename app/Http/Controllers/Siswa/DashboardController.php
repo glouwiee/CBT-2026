@@ -41,7 +41,7 @@ class DashboardController extends Controller
             ->whereDate('picket_date', $today)
             ->get();
 
-        // PR yang belum dikumpulkan
+        // PR yang belum dikumpulkan dari hari ini atau kemarin
         $homeworks = Homework::whereDate('assigned_at', '<=', $today)
             ->whereDoesntHave('submissions', function ($query) {
                 $query->where('student_id', Auth::id())

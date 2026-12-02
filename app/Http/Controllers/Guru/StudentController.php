@@ -44,6 +44,7 @@ class StudentController extends Controller
             'totalStudents'
         ));
     }
+    //detail siswa
     public function show($id)
     {
         $student = User::with('level')
@@ -59,25 +60,31 @@ class StudentController extends Controller
         ])
             ->where('student_id', $id)
             ->latest()
-            ->get();
+            ->get(); //ambil semua data ulangan yg uda disaring
 
         // Progress belajar setiap level
+        //array kosong buat simpen perhitungan progress siswa
         $progress = [];
 
         foreach ($levels as $level) {
+            //examscores dapet nilai setelah difilter pake level biar tau levelnya dmna
             $scores = $examScores->filter(function ($score) use ($level) {
+                //return nampilin nilai ulangan yang sesuai sama levelnya
                 return $score->examSchedule->level_id == $level->id;
             });
 
             $progress[$level->id] = [
+                //ngecek ada nilai ulangan ga di level nya
                 'average' => $scores->isNotEmpty()
+                //kalo ada berarti itung score terus dibuletin 2 angka dibelakang koma
                     ? round($scores->avg('score'), 2)
+                    //kalo gaada berarti ya null
                     : null,
                 'total' => $scores->count(),
             ];
         }
 
-        // Riwayat absensi
+        // Riwayat absensi - ambil data di model
         $attendances = Attendance::where('student_id', $id)
             ->orderByDesc('attendance_date')
             ->get();

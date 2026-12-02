@@ -40,6 +40,7 @@ class HomeworkController extends Controller
         }
 
         if ($request->status == 'selesai') {
+            //muncul status selesai kalo udah submit
             $query->whereHas('submissions', function ($query) use ($studentId) {
                 $query->where('student_id', $studentId)
                     ->whereNotNull('submitted_at');
@@ -83,13 +84,13 @@ class HomeworkController extends Controller
     public function submit(Request $request, $id)
     {
         $homework = Homework::findOrFail($id);
-
+        //lt : less than
         if (today()->lt($homework->assigned_at)) {
             return back()->withErrors([
                 'file' => 'PR belum dapat dikerjakan.'
             ]);
         }
-
+        //gt: greater than
         if (now()->gt($homework->deadline)) {
             return back()->withErrors([
                 'file' => 'Batas waktu pengumpulan sudah berakhir.'
@@ -109,7 +110,7 @@ class HomeworkController extends Controller
                 'file' => 'PR yang sudah dinilai tidak dapat diubah.'
             ]);
         }
-
+        //ambil alamat file jwbn lama siswa trs ditampung ke oldfile biar bisa upload selagi blm dinilai
         $oldFile = $submission?->file_path;
 
         $filePath = $request->file('file')
@@ -128,7 +129,7 @@ class HomeworkController extends Controller
             ],
             [
                 'file_path' => $filePath,
-                'submitted_at' => now(),
+                'submitted_at' => now(), //ngecek deadline uda apa blum
             ]
         );
 
@@ -139,25 +140,23 @@ class HomeworkController extends Controller
         return redirect()->route('siswa.homeworks.show', $id)
             ->with('success', 'PR berhasil dikumpulkan!');
     }
-
+        //liat jwbn sndiri
     public function answer($id)
 {
     $submission = HomeworkSubmission::where('student_id', Auth::id())
         ->findOrFail($id);
 
     if (!$submission->submitted_at || !$submission->file_path) {
-        abort(404);
+        abort(404); //Kalau PR belum dikumpulkan atau alamat filenya kosong, muncul error 404.
     }
 
     $file = storage_path('app/private/' . $submission->file_path);
+    //Membuat alamat lengkap menuju foto jawaban siswa di storage private.
 
     if (!file_exists($file)) {
-        abort(404);
+        abort(404);//foto ga ada di storage
     }
 
-    return response()->file($file, [
-        'Cache-Control' => 'private, no-store',
-        'X-Content-Type-Options' => 'nosniff',
-    ]);
+    return response()->file($file);
 }
 }
