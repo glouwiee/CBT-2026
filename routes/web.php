@@ -128,7 +128,7 @@ Route::middleware(['auth', 'role:guru', EnsureProfileCompleted::class])
         // Data Siswa
         Route::resource('data-siswa', StudentController::class)
             ->names('students')
-            ->only(['index', 'create', 'store', 'show']);
+            ->only(['index', 'show']);
             
         Route::put('/data-siswa/{id}/level', [StudentController::class, 'updateLevel'])
             ->name('students.level.update');

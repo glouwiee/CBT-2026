@@ -8,7 +8,6 @@ use App\Models\Attendance;
 use App\Models\ExamScore;
 use App\Models\LanguageLevel;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
 
 class StudentController extends Controller
 {
@@ -16,7 +15,7 @@ class StudentController extends Controller
     {
         $classes = User::where('role', 'siswa')
             ->whereNotNull('class_name') //kelasnya kosong
-            ->distinct() //ga nampilin data berulang kali
+            ->distinct() //ga nampilin nama kelas berulang kali
             ->orderBy('class_name')
             ->pluck('class_name');
 
@@ -32,6 +31,7 @@ class StudentController extends Controller
         }
 
         if ($request->filled('class_name')) {
+            //query ambil data berdasarkan kelas aja
             $query->where('class_name', $request->class_name);
         }
 
@@ -44,34 +44,6 @@ class StudentController extends Controller
             'totalStudents'
         ));
     }
-
-    public function create()
-    {
-        return view('guru.students.create');
-    }
-
-    public function store(Request $request)
-    {
-        $validateData = $request->validate([
-            'name' => 'required|string|max:255',
-            'nis' => 'required|string|max:30|unique:users,nis',
-            'class_name' => 'required|string|max:100',
-            'email' => 'required|email|max:255|unique:users,email',
-            'password' => 'required|string|min:8|confirmed',
-        ]);
-
-        $validateData['password'] = Hash::make($request->password);
-        $validateData['role'] = 'siswa';
-
-        $student = User::create($validateData);
-
-        $student->profile_completed = true;
-        $student->save();
-
-        return redirect()->route('guru.students.index')
-            ->with('success', 'Data siswa berhasil ditambahkan!');
-    }
-
     public function show($id)
     {
         $student = User::with('level')

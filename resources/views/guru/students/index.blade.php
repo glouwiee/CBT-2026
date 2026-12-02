@@ -12,12 +12,6 @@
 
     <h1>Data Siswa</h1>
 
-    <a href="{{ route('guru.students.create') }}"
-       class="student-add">
-        <i data-lucide="plus"></i>
-        Tambah Siswa
-    </a>
-
 </div>
 
 @if(session('success'))
