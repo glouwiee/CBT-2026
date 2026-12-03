@@ -73,7 +73,7 @@ Route::middleware(['auth', 'role:guru', EnsureProfileCompleted::class])
     ->group(function () {
 
         // Dashboard
-        Route::get('/dashboard', [GuruController::class, 'dashboard'])
+         Route::get('/dashboard', [GuruController::class, 'dashboard'])
             ->name('dashboard');
 
         // Profil

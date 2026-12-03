@@ -2008,8 +2008,8 @@
 .sd-link, .sd-link:hover { color: #6574c4; font-weight: 500; }
 .sd-link:hover { text-decoration: underline; }
 .sd-button { border-radius: 7px; font-weight: 500; }
-.sd-button.dark { background: #171d30; border-color: #171d30; }
-.sd-button.dark:hover { background: #303950; border-color: #303950; }
+.sd-button.dark { color: #fff; background: #171d30; border-color: #171d30; }
+.sd-button.dark:hover { color: #fff; background: #303950; border-color: #303950; }
 .sd-badge, .sh-status, .sat-status { font-size: 12px; font-weight: 500; border-radius: 6px; }
 .sm-field label, .sh-upload label { font-weight: 500; }
 .sm-field input, .sm-field select { border-color: var(--line); }

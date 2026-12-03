@@ -7,7 +7,7 @@
 
 <div class="page-heading">
     <h2>Semua Pekerjaan Rumah</h2>
-    <a href="{{ route('guru.homeworks.create') }}" class="primary-button">
+    <a href="{{ route('guru.homeworks.create') }}" class="primary-button pr-add-button">
         <i data-lucide="plus"></i>
         Tambah PR
     </a>

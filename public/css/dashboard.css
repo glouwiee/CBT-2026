@@ -596,6 +596,21 @@ a {
     cursor: pointer;
 }
 
+.pr-add-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    line-height: 1.4;
+}
+
+.pr-add-button svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+}
+
 .filter-panel {
     min-height: 82px;
     display: grid;
@@ -2483,6 +2498,43 @@ a.add-button:hover {
     padding: 10px 16px;
     border-radius: 6px;
     cursor: pointer;
+}
+
+.form-actions a.primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    line-height: 1.4;
+}
+
+.form-actions .pr-delete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 34px;
+    padding: 0 16px;
+    border: 1px solid #b91c1c;
+    border-radius: 6px;
+    color: #fff;
+    background: #b91c1c;
+    font-family: inherit;
+    font-size: 10px;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.form-actions .pr-delete-button:hover {
+    border-color: #991b1b;
+    background: #991b1b;
+}
+
+.form-actions .pr-delete-button svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
 }
 
 @media (max-width: 600px) {

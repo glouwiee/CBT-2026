@@ -48,7 +48,7 @@
         </div>
 
         <div>
-            <small>Tanggal Pemberian</small>
+            <small>Tanggal Penugasan</small>
             <strong>
                 {{ $homework->assigned_at->format('d/m/Y') }}
             </strong>

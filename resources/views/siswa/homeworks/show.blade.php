@@ -151,6 +151,7 @@
         </div>
 
     @elseif(now()->lte($homework->deadline) &&
+                        //sudah isi tp scocre nya null
         (!$submission || $submission->score === null))
 
         <form action="{{ route('siswa.homeworks.submit', $homework->id) }}"
