@@ -2490,3 +2490,507 @@ a.add-button:hover {
         grid-template-columns: 1fr;
     }
 }
+
+/* Penyelarasan jadwal piket dan ikon navigasi */
+.logo h2 { display: flex; align-items: center; gap: 12px; }
+.logo h2 svg { width: 22px; height: 22px; flex-shrink: 0; }
+.menu-item span { display: flex; align-items: center; justify-content: center; flex: 0 0 18px; }
+.menu-item svg { width: 18px; height: 18px; }
+.logout { display: flex; align-items: center; gap: 10px; }
+.logout svg { width: 16px; height: 16px; }
+.picket-form-panel, .picket-table-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.picket-form-heading h3 { color: var(--text); font-size: 14px; font-weight: 600; letter-spacing: 0; }
+.picket-form-heading p { color: var(--muted); font-size: 13px; font-weight: 400; }
+.picket-field label { color: var(--text); font-size: 13px; font-weight: 500; }
+.picket-field input, .picket-field select { border-color: var(--line); border-radius: 7px; color: var(--text); font-size: 13px; font-weight: 400; }
+.picket-field input:focus, .picket-field select:focus { border-color: var(--blue); }
+.picket-save { background: #171d30; font-weight: 500; }
+.picket-save:hover { background: #303950; }
+.picket-table th { background: #f8f9fb; color: #677087; font-size: 11px; font-weight: 600; padding: 14px 18px; border-color: var(--line); }
+.picket-table td { color: var(--text); font-size: 13px; font-weight: 400; padding: 14px 18px; border-color: var(--line); vertical-align: middle; }
+.picket-table td strong { font-weight: 400; }
+.picket-status { border-radius: 6px; font-size: 12px; font-weight: 500; }
+.picket-status.past { color: #677087; }
+.picket-edit, .picket-delete { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px; padding: 0 12px; font-size: 12px; font-weight: 500; line-height: 1.4; }
+.picket-delete svg { width: 14px; height: 14px; flex-shrink: 0; }
+.picket-cancel { font-weight: 500; }
+@media (max-width: 760px) {
+    .logo h2 { justify-content: center; }
+    .logo h2::first-letter { font-size: 0; }
+    .logout { display: flex; justify-content: center; padding: 0; left: 10px; width: 52px; font-size: 0; }
+}
+/* PERBAIKAN UKURAN FONT DAN DASHBOARD */
+
+body {
+    font-size: 15px;
+}
+
+.dashboard-card,
+.dashboard-box {
+    padding: 24px;
+    min-width: 0;
+}
+
+.dashboard-card small,
+.dashboard-card p {
+    font-size: 14px;
+}
+
+.dashboard-card h1 {
+    font-size: 32px;
+}
+
+.box-header {
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.box-header h3 {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.box-header a {
+    font-size: 13px;
+}
+
+.schedule-item h4,
+.announcement-item h4 {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.schedule-item p,
+.announcement-item p {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* JADWAL PIKET DASHBOARD */
+
+.picket-box {
+    min-width: 0;
+    height: auto;
+    padding: 24px;
+}
+
+.picket-box .box-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+.picket-box .box-header h3 {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+.picket-box > small {
+    font-size: 12px;
+}
+
+.picket-box > h4 {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.picket-students strong {
+    font-size: 15px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.picket-note {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* REKAP ABSENSI DASHBOARD */
+
+.attendance-box {
+    display: block;
+}
+
+.attendance-box .box-header {
+    width: 100%;
+}
+
+.attendance-box .box-header > a {
+    display: inline-flex;
+}
+
+.attendance-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+}
+
+.attendance-summary > div {
+    width: 100%;
+    height: auto;
+    min-height: 100px;
+    padding: 16px;
+}
+
+.attendance-summary h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 28px;
+}
+
+.attendance-summary h2::before {
+    content: none;
+}
+
+.attendance-summary h2 svg {
+    width: 21px;
+    height: 21px;
+    stroke-width: 1.6;
+}
+
+.attendance-summary p {
+    font-size: 14px;
+}
+
+/* PANEL CRUD */
+
+.form-panel,
+.student-form-panel,
+.picket-form-panel,
+.dc-profile-panel {
+    width: 100%;
+    max-width: 1000px;
+    padding: 30px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.form-panel label,
+.picket-form-panel label,
+.student-form-panel label,
+.filter-panel label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.form-panel input,
+.form-panel select,
+.form-panel textarea,
+.picket-form-panel input,
+.picket-form-panel select,
+.student-form-panel input,
+.student-form-panel select {
+    font-size: 15px;
+    min-height: 44px;
+}
+
+.filter-panel {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 20px;
+}
+
+.filter-panel select,
+.filter-panel input,
+.search-input {
+    font-size: 14px;
+    min-height: 44px;
+}
+
+.student-table td,
+.picket-table td,
+.attendance-table td {
+    font-size: 14px;
+    padding: 16px;
+}
+
+.student-table th,
+.picket-table th,
+.attendance-table th {
+    font-size: 13px;
+}
+
+@media (max-width: 768px) {
+    .attendance-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filter-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .form-panel,
+    .student-form-panel,
+    .picket-form-panel {
+        padding: 20px;
+    }
+}/* CARD MATERI DAN PR GURU */
+
+.material-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+    margin-top: 24px;
+}
+
+.material-card {
+    display: flex;
+    flex-direction: column;
+    padding: 28px;
+    min-height: 330px;
+    min-width: 0;
+    border-radius: 10px;
+}
+
+.material-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.material-card-top span,
+.material-card-top small {
+    font-size: 14px;
+}
+
+.material-card .category-badge {
+    font-size: 13px;
+    padding: 8px 12px;
+}
+
+.material-card .file-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+}
+
+.material-card .file-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.material-card h3,
+.material-card h4 {
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.material-card p {
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 4px 0;
+    overflow-wrap: anywhere;
+}
+
+.material-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 24px;
+}
+
+.material-actions .download-button {
+    font-size: 15px;
+    min-height: 44px;
+    padding: 12px 24px;
+}
+
+.material-actions .icon-button {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.material-actions .icon-button svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* JADWAL PIKET GURU */
+
+.picket-table-panel {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.picket-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.picket-table th {
+    padding: 18px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    background: #f5f6f9;
+}
+
+.picket-table td {
+    padding: 20px;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.6;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.picket-table td strong,
+.picket-table td b {
+    font-weight: 400;
+}
+
+.picket-table .picket-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .material-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .material-card {
+        padding: 22px;
+    }
+}
+/* PENYESUAIAN JUDUL HALAMAN */
+
+.page-heading,
+.student-heading,
+.attendance-heading {
+    height: auto;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.page-heading h1,
+.page-heading h2,
+.student-heading h1,
+.attendance-heading h1 {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* CARD MATERI DAN PR */
+
+.material-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.material-card {
+    min-height: 250px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.material-card-top {
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.material-card-top time {
+    font-size: 12px;
+    color: #777f8c;
+}
+
+.material-card h3 {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    margin: 12px 0 8px;
+}
+
+.material-card p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #667085;
+    overflow-wrap: anywhere;
+}
+
+.material-actions {
+    gap: 8px;
+    padding-top: 18px;
+    flex-wrap: wrap;
+}
+
+.material-actions a,
+.material-actions button {
+    font-size: 13px;
+}
+
+/* TABEL JADWAL PIKET */
+
+.picket-table-panel {
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 10px;
+    overflow-x: auto;
+}
+
+.picket-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.picket-table th {
+    background: #fafafa;
+    color: #777;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 14px 18px;
+}
+
+.picket-table td {
+    font-size: 14px;
+    font-weight: 400;
+    color: #333;
+    padding: 16px 18px;
+    border-bottom: 1px solid #eee;
+}
+
+.picket-table td strong {
+    font-weight: 400;
+}
+
+.picket-status {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+@media (max-width: 768px) {
+    .material-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-heading h1,
+    .page-heading h2 {
+        font-size: 21px;
+    }
+}

@@ -324,3 +324,332 @@
         grid-template-columns: 1fr;
     }
 }
+/* PERBAIKAN CARD JADWAL ULANGAN */
+
+.schedule-list {
+    width: 100%;
+    max-width: 1200px;
+    margin: 24px auto;
+    gap: 20px;
+}
+
+.schedule-card {
+    width: 100%;
+    padding: 28px;
+    min-height: 150px;
+    grid-template-columns: 80px minmax(0, 1fr)
+                           minmax(0, 1fr) auto;
+    gap: 24px;
+}
+
+.schedule-info,
+.schedule-details {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.schedule-info h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 600;
+}
+
+.schedule-label {
+    font-size: 12px;
+}
+
+.schedule-details p,
+.schedule-meta {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.schedule-status,
+.schedule-level-pill {
+    font-size: 13px;
+}
+
+.schedule-action-btn,
+.schedule-add-btn {
+    font-size: 14px;
+    min-height: 38px;
+}
+
+.schedule-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.schedule-form-panel {
+    width: 100%;
+    max-width: 1000px;
+    margin: 24px auto;
+    padding: 32px;
+}
+
+.schedule-form-panel label {
+    font-size: 15px;
+}
+
+.schedule-form-panel input,
+.schedule-form-panel select,
+.schedule-form-panel textarea {
+    font-size: 15px;
+    min-height: 44px;
+}
+
+@media (max-width: 1100px) {
+    .schedule-card {
+        grid-template-columns: 80px minmax(0, 1fr);
+    }
+
+    .schedule-details,
+    .schedule-right {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .schedule-card,
+    .schedule-form-panel {
+        padding: 20px;
+    }
+}
+/* INPUT NILAI ULANGAN */
+
+.exam-score-info {
+    padding-bottom: 24px;
+    border-bottom: 1px solid #e5e7eb;
+    margin-bottom: 24px;
+}
+
+.exam-score-info h3 {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 14px 0;
+}
+
+.exam-score-info p {
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.exam-score-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.exam-score-summary > div {
+    background: #f5f6f9;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.exam-score-summary span {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.exam-score-summary strong {
+    display: block;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.exam-score-note {
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 24px;
+    color: #64748b;
+}
+
+.exam-score-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.exam-score-table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+.exam-score-table th {
+    background: #f5f6f9;
+    padding: 18px 16px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 600;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.exam-score-table td {
+    padding: 18px 16px;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 15px;
+    vertical-align: middle;
+}
+
+.exam-score-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.exam-score-table th:first-child,
+.exam-score-table td:first-child {
+    width: 60px;
+    text-align: center;
+}
+
+.exam-score-table .exam-score-input {
+    width: 110px;
+    min-height: 44px;
+    font-size: 16px;
+    padding: 10px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+}
+
+@media (max-width: 600px) {
+    .exam-score-summary {
+        grid-template-columns: 1fr;
+    }
+}
+/* JADWAL ULANGAN */
+
+.schedule-heading {
+    height: auto;
+    margin-bottom: 22px;
+}
+
+.schedule-list {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    gap: 16px;
+}
+
+.schedule-card {
+    padding: 20px;
+    gap: 18px;
+    min-height: 0;
+}
+
+.schedule-card h3 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.schedule-card p {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.schedule-status,
+.schedule-level-pill {
+    font-size: 12px;
+}
+
+/* INPUT NILAI ULANGAN */
+
+.schedule-form-panel {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.exam-score-info {
+    margin-bottom: 20px;
+}
+
+.exam-score-info h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 12px 0;
+}
+
+.exam-score-info p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* RINGKASAN NILAI */
+
+.exam-score-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 14px 0;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 20px;
+}
+
+.exam-score-summary span {
+    font-size: 13px;
+    color: #667085;
+}
+
+.exam-score-summary strong {
+    font-size: 15px;
+    font-weight: 600;
+    margin-left: 8px;
+}
+
+.exam-score-note {
+    font-size: 13px;
+    color: #667085;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+/* TABEL NILAI */
+
+.exam-score-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.exam-score-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+.exam-score-table th {
+    background: #fafafa;
+    color: #777;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 14px;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.exam-score-table td {
+    font-size: 14px;
+    padding: 12px 14px;
+    border-bottom: 1px solid #eee;
+}
+
+.exam-score-table input.exam-score-input {
+    width: 85px;
+    height: 36px;
+    min-height: 36px;
+    padding: 8px 10px;
+    font-size: 14px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.schedule-form-actions {
+    margin-top: 22px;
+}
