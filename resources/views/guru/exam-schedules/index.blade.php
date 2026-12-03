@@ -29,16 +29,24 @@
 <div class="schedule-list">
     @forelse ($schedules as $schedule)
         @php
-            $examDate = \Carbon\Carbon::parse($schedule->exam_date)->startOfDay();
+        //startofday buat mulai  hitungan ke awal hari 00:00
+            $examDate = \Carbon\Carbon::parse($schedule->exam_date)->startOfDay(); 
+        //ambil tanggal harini langsung pukul 00:00
             $today = \Carbon\Carbon::today();
+            //diffindays buat ngitung selisih kelipatan 2
             $diffDays = $today->diffInDays($examDate, false);
 
+            //kalau selisihnya 0 hari maka tampilin hari ini
             if ($diffDays === 0) {
                 $statusText = 'Hari ini';
                 $statusClass = 'status-today';
+            
+            //kalo selisih lebih dari 0 hari sampe 7 maka tampilin jumlah harinya
             } elseif ($diffDays > 0 && $diffDays <= 7) {
                 $statusText = $diffDays . ' hari lagi';
                 $statusClass = 'status-soon';
+            
+            //kalo lebih dari 7 hari 
             } elseif ($diffDays > 7) {
                 $statusText = 'Akan datang';
                 $statusClass = 'status-upcoming';

@@ -43,10 +43,6 @@
 
         <div>
             <h2>{{ $student->name }}</h2>
-
-            <span class="student-status">
-                Aktif
-            </span>
         </div>
 
     </div>
@@ -111,7 +107,7 @@
                     </option>
 
                     @foreach ($levels as $level)
-
+                        {{--nentuin id level yg bakal dikirim ke controller--}}
                         <option value="{{ $level->id }}"
                             {{ old('level_id', $student->level_id) == $level->id ? 'selected' : '' }}>
 
@@ -158,7 +154,8 @@
 
         @foreach ($levels as $level)
 
-            @php
+            @php //ambil data berdasarkan id level 
+                //misalnya average= 85 total=3
                 $average = $progress[$level->id]['average'];
                 $total = $progress[$level->id]['total'];
             @endphp
@@ -181,14 +178,14 @@
 
                     </div>
 
-                    <strong>
+                    <strong> {{--kalo ada nilai avg tampilinnya pake persen--}}
                         {{ $average !== null ? $average . '%' : '-' }}
                     </strong>
 
                 </div>
 
                 <div class="student-progress-track">
-
+                    {{--isi bar sesuai average yang ada--}}
                     <div class="student-progress-fill"
                          style="width: {{ $average ?? 0 }}%">
                     </div>

@@ -44,7 +44,7 @@
         <div>
             <span>Pilih Tanggal Pembelajaran</span>
 
-            <strong>
+            <strong> {{--ubah angka jadi tampilan tanggal--}}
                 {{ \Carbon\Carbon::parse($date)->locale('id')->translatedFormat('l, d F Y') }}
             </strong>
         </div>
@@ -53,11 +53,13 @@
 
     <form action="{{ route('guru.attendances.index') }}"
           method="GET">
-
+        {{--tampilin pilihan tanggal--}}
         <input type="date"
                name="date"
+               {{--tampilin tnaggal dari controller--}}
                value="{{ $date }}"
                class="attendance-date-input"
+               {{--form dikirim ke index ketika tanggal diubah--}}
                onchange="this.form.submit()"
                required>
 
@@ -93,9 +95,10 @@
 
                 @forelse($students as $student)
 
-                    @php
+                    @php //ambil status student yg lama 
                         $selectedStatus = old(
                             'status.' . $student->id,
+                            //isi kehadiran otomatis yg gada status jd hadir
                             $attendances[$student->id] ?? 'hadir'
                         );
                     @endphp

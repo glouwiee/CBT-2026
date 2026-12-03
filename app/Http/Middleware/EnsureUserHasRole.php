@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 class EnsureUserHasRole
-{
+{//mastiin pengguna punya hak akses sesuai role
     public function handle(
         Request $request,
         Closure $next,

@@ -57,11 +57,12 @@ class User extends Authenticatable
         return $this->belongsTo(LanguageLevel::class);
     }
 
+//nilai yanng diterima siswa
     public function examScores()
     {
         return $this->hasMany(ExamScore::class, 'student_id');
     }
-
+        //nilai yang dikasi guru
     public function gradedExamScores()
     {
         return $this->hasMany(ExamScore::class, 'teacher_id');

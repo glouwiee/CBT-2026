@@ -42,6 +42,7 @@
             <label>Kelas</label>
 
             <select name="class_name"
+            {{--form otomatis ke submit kalo pilihan input berubah--}}
                     onchange="this.form.submit()">
 
                 <option value="">Semua Kelas</option>
@@ -49,6 +50,7 @@
                 @foreach($classes as $class)
 
                     <option value="{{ $class }}"
+                    {{--ambil value kelas dari form filter --}}
                         {{ request('class_name') == $class ? 'selected' : '' }}>
                         {{ $class }}
                     </option>
@@ -85,7 +87,6 @@
                 <th>NAMA LENGKAP</th>
                 <th>NIS</th>
                 <th>KELAS</th>
-                <th>STATUS</th>
                 <th>AKSI</th>
             </tr>
         </thead>
@@ -107,12 +108,6 @@
                     <td>{{ $student->class_name ?? '-' }}</td>
 
                     <td>
-                        <span class="student-status">
-                            Aktif
-                        </span>
-                    </td>
-
-                    <td>
 
                         <a href="{{ route('guru.students.show', $student->id) }}"
                            class="student-detail">
@@ -126,7 +121,7 @@
             @empty
 
                 <tr>
-                    <td colspan="6" class="student-empty">
+                    <td colspan="5" class="student-empty">
                         Belum ada data siswa yang ditemukan.
                     </td>
                 </tr>

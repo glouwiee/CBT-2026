@@ -103,6 +103,7 @@
                 </h3>
 
                 @if(
+                    //kalo student 1 / 2 login tapi jadi tugas, munculin km bertugas
                     $picket->student_1_id == $student->id ||
                     $picket->student_2_id == $student->id
                 )
@@ -149,7 +150,7 @@
         <div class="sd-card-heading">
 
             <h3>PR Belum Selesai</h3>
-
+                {{--kalo kosong = ijo krn uda isi, kl merah masi ada yg blm dikerjain--}}
             <span class="sd-badge {{ $homeworks->isEmpty() ? 'green' : 'red' }}">
 
                 {{ $homeworks->count() }} tugas

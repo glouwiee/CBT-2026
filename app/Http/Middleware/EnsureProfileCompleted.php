@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 class EnsureProfileCompleted
-{
+{ //mastiin profil lengkap
     public function handle(
         Request $request,
         Closure $next

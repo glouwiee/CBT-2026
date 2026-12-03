@@ -108,6 +108,7 @@
                         @endphp
 
                         <tr>
+                            {{--ambil nomor urut dari 1--}}
                             <td>{{ $loop->iteration }}</td>
 
                             <td>{{ $student->name }}</td>
@@ -119,7 +120,9 @@
                             <td>
                                 <input
                                     type="number"
+                                    {{--kelompokin nilai berdasarkan id siswa--}}
                                     name="scores[{{ $student->id }}]"
+                                    {{--ambil input nilai yang uda ada kalo gaada berarti kosongin--}}
                                     value="{{ old('scores.' . $student->id, $score?->score) }}"
                                     min="0"
                                     max="100"

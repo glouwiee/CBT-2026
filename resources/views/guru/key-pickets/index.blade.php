@@ -52,7 +52,8 @@
 
             <select name="student_1_id" required>
                 <option value="">Pilih siswa</option>
-
+                
+                {{--nampilin demua data siswa  berdasarkan id untuk tugas 1 --}}
                 @foreach($students as $student)
                     <option value="{{ $student->id }}"
                         {{ old('student_1_id') == $student->id ? 'selected' : '' }}>
