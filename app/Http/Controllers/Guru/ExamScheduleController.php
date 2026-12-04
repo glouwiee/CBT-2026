@@ -7,15 +7,17 @@ use App\Models\ExamSchedule;
 use App\Models\ExamScore;
 use App\Models\LanguageLevel;
 use App\Models\User;
+use App\Models\Material;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 
 class ExamScheduleController extends Controller
 {
     public function index()
     {
-        $schedules = ExamSchedule::with('level')
+        $schedules = ExamSchedule::with(['level', 'materials'])
             ->orderBy('exam_date')
             ->get();
 
@@ -25,21 +27,39 @@ class ExamScheduleController extends Controller
     public function create()
     {
         $levels = LanguageLevel::all();
+        $materials = Material::orderBy('title')->get();
 
-        return view('guru.exam-schedules.create', compact('levels'));
+        return view('guru.exam-schedules.create', compact(
+            'levels',
+            'materials'
+        ));
     }
 
     public function store(Request $request)
     {
-        $validateData = $request->validate([ 
-            //level id nya diambil dari seeder
+        $validateData = $request->validate([
             'level_id' => 'required|exists:language_levels,id',
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
             'exam_date' => 'required|date',
+            'material_ids' => 'required|array|min:1',
+            'material_ids.*' => [
+                'required',
+                'distinct',
+                Rule::exists('materials', 'id')
+                    ->where('level_id', $request->level_id),
+            ],
         ]);
 
-        ExamSchedule::create($validateData);
+        $materialIds = $validateData['material_ids'];
+
+        unset($validateData['material_ids']);
+
+        DB::transaction(function () use ($validateData, $materialIds) {
+            $schedule = ExamSchedule::create($validateData);
+
+            $schedule->materials()->attach($materialIds);
+        });
 
         return redirect()->route('guru.exam-schedules.index')
             ->with('success', 'Jadwal ulangan berhasil ditambahkan!');
@@ -47,12 +67,15 @@ class ExamScheduleController extends Controller
 
     public function edit($id)
     {
-        $schedule = ExamSchedule::findOrFail($id);
+        $schedule = ExamSchedule::with('materials')->findOrFail($id);
+
         $levels = LanguageLevel::all();
+        $materials = Material::orderBy('title')->get();
 
         return view('guru.exam-schedules.edit', compact(
             'schedule',
-            'levels'
+            'levels',
+            'materials'
         ));
     }
 
@@ -65,17 +88,31 @@ class ExamScheduleController extends Controller
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
             'exam_date' => 'required|date',
+            'material_ids' => 'required|array|min:1',
+            'material_ids.*' => [
+                'required',
+                'distinct',
+                Rule::exists('materials', 'id')
+                    ->where('level_id', $request->level_id),
+            ],
         ]);
 
         if ($schedule->scores()->exists() &&
-            //ngecek apakah si ulangan udah punya nilai
             $schedule->level_id != $validateData['level_id']) {
             return back()->withInput()->withErrors([
                 'level_id' => 'Level tidak dapat diubah karena nilai ulangan sudah tersedia.',
             ]);
         }
 
-        $schedule->update($validateData);
+        $materialIds = $validateData['material_ids'];
+
+        unset($validateData['material_ids']);
+
+        DB::transaction(function () use ($schedule, $validateData, $materialIds) {
+            $schedule->update($validateData);
+
+            $schedule->materials()->sync($materialIds);
+        });
 
         return redirect()->route('guru.exam-schedules.index')
             ->with('success', 'Jadwal ulangan berhasil diperbarui!');
@@ -121,37 +158,39 @@ class ExamScheduleController extends Controller
     }
 
     public function storeScores(Request $request, $id)
-{
-    $schedule = ExamSchedule::findOrFail($id);
+    {
+        $schedule = ExamSchedule::findOrFail($id);
 
-    $validateData = $request->validate([
-        'scores' => 'required|array', //buat tempat isi nilai
-        'scores.*' => 'nullable|numeric|min:0|max:100', //nilai bisa kosong 
-    ]);
+        $validateData = $request->validate([
+            'scores' => 'required|array', //buat tempat isi nilai
+            'scores.*' => 'nullable|numeric|min:0|max:100', //nilai bisa kosong
+        ]);
 
-    DB::transaction(function () use ($validateData, $schedule) {
-        //ambil data validasi yg udah ada scorenya
-        foreach ($validateData['scores'] as $studentId => $score) {
+        DB::transaction(function () use ($validateData, $schedule) {
 
-            User::where('role', 'siswa')->findOrFail($studentId);
-            //kalau data gak kosong baru jalanin updateorcreate
-            if ($score !== null) {
-                ExamScore::updateOrCreate(
-                    [
-                        'exam_schedule_id' => $schedule->id,
-                        'student_id' => $studentId,
-                    ],
-                    [
-                        'teacher_id' => Auth::id(),
-                        'score' => $score,
-                    ]
-                );
+            //ambil data validasi yg udah ada scorenya
+            foreach ($validateData['scores'] as $studentId => $score) {
+
+                User::where('role', 'siswa')->findOrFail($studentId);
+
+                //kalau data gak kosong baru jalanin updateorcreate
+                if ($score !== null) {
+                    ExamScore::updateOrCreate(
+                        [
+                            'exam_schedule_id' => $schedule->id,
+                            'student_id' => $studentId,
+                        ],
+                        [
+                            'teacher_id' => Auth::id(),
+                            'score' => $score,
+                        ]
+                    );
+                }
             }
-        }
-    });
+        });
 
-    return redirect()
-        ->route('guru.exam-schedules.show', $schedule->id)
-        ->with('success', 'Nilai ulangan berhasil disimpan!');
-}
+        return redirect()
+            ->route('guru.exam-schedules.show', $schedule->id)
+            ->with('success', 'Nilai ulangan berhasil disimpan!');
+    }
 }

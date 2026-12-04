@@ -653,3 +653,38 @@
 .schedule-form-actions {
     margin-top: 22px;
 }
+.exam-material-options {
+    border: 1px solid #dfe3e8;
+    border-radius: 8px;
+    padding: 14px;
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: 18px;
+}
+
+.exam-material-item label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.exam-material-item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: #171d30;
+}
+
+#material-empty {
+    font-size: 13px;
+    color: #777;
+    margin: 0;
+}

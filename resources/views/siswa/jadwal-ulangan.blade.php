@@ -57,10 +57,18 @@
             </div>
 
             <div class="se-material">
-                <span>Materi yang diujikan:</span>
+    <span>Materi yang diujikan:</span>
 
-                <p>{{ $exam->description ?? '-' }}</p>
-            </div>
+    @forelse ($exam->materials as $material)
+        <p>• {{ $material->title }}</p>
+    @empty
+        <p>Belum ada materi yang dipilih.</p>
+    @endforelse
+
+    @if ($exam->description)
+        <p>{{ $exam->description }}</p>
+    @endif
+</div>
 
             <div class="se-score-panel">
 

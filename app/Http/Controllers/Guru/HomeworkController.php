@@ -97,22 +97,40 @@ class HomeworkController extends Controller
             ->with('success', 'PR berhasil ditambahkan.');
     }
 
-    // Menampilkan detail PR
-    public function show($id)
-    {
-        $homework = Homework::with(['category', 'level', 'submissions'])
-            ->where('teacher_id', Auth::id())
-            ->findOrFail($id);
-        //murid yang uda kirim tugas doang
-        $students = User::where('role', 'siswa')
-            ->orderBy('name')->get();
-        //keyby itu buat nyamain id dari masing" siswa
-        $submissions = $homework->submissions->keyBy('student_id');
+// Menampilkan detail PR
+public function show($id)
+{
+    $homework = Homework::with(['category', 'level', 'submissions'])
+        ->where('teacher_id', Auth::id())
+        ->findOrFail($id);
 
-        return view('guru.homeworks.show', compact(
-            'homework', 'students', 'submissions'
-        ));
-    }
+    // Menampilkan 10 siswa per halaman
+    $students = User::where('role', 'siswa')
+        ->orderBy('name')
+        ->paginate(10);
+
+    // Menyesuaikan jawaban dengan ID siswa
+    $submissions = $homework->submissions->keyBy('student_id');
+
+    // Menghitung seluruh siswa
+    $totalStudents = $students->total();
+
+    // Menghitung siswa yang sudah mengumpulkan PR
+    $totalSubmitted = $homework->submissions()
+        ->whereNotNull('submitted_at')
+        ->whereHas('student', function ($query) {
+            $query->where('role', 'siswa');
+        })
+        ->count();
+
+    return view('guru.homeworks.show', compact(
+        'homework',
+        'students',
+        'submissions',
+        'totalStudents',
+        'totalSubmitted'
+    ));
+}
 
     // Menampilkan form edit PR
     public function edit($id)

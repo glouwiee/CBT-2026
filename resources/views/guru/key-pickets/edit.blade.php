@@ -21,11 +21,14 @@
 @endif
 
 <div class="picket-form-panel">
-
-    <div class="picket-form-heading">
-        <h3>EDIT JADWAL</h3>
-        <p>Perbarui petugas piket kunci</p>
-    </div>
+    
+<div class="picket-form-heading">
+    <h3>EDIT JADWAL</h3>
+    <p>Perbarui petugas piket kunci</p>
+    <p class="picket-notice">
+        Setiap siswa hanya boleh bertugas dengan jarak minimal 14 hari.
+    </p>
+</div>
 
     <form action="{{ route('guru.key-pickets.update', $picket->id) }}"
           method="POST">

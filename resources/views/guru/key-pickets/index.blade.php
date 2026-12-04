@@ -28,11 +28,13 @@
 
 <div class="picket-form-panel">
 
-    <div class="picket-form-heading">
-        <h3>TAMBAH JADWAL</h3>
-        <p>Atur petugas piket kunci</p>
-    </div>
-
+<div class="picket-form-heading">
+    <h3>TAMBAH JADWAL</h3>
+    <p>Atur petugas piket kunci</p>
+    <p class="picket-notice">
+        Setiap siswa hanya boleh bertugas dengan jarak minimal 14 hari.
+    </p>
+</div>
     <form action="{{ route('guru.key-pickets.store') }}"
           method="POST"
           class="picket-form">

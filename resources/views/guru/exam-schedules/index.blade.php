@@ -37,7 +37,7 @@
             $diffDays = $today->diffInDays($examDate, false);
 
             //kalau selisihnya 0 hari maka tampilin hari ini
-            if ($diffDays === 0) {
+            if ($diffDays == 0) {
                 $statusText = 'Hari ini';
                 $statusClass = 'status-today';
             
@@ -70,10 +70,19 @@
                 </p>
             </div>
 
-            <div class="schedule-details">
-                <div class="schedule-label">MATERI YANG DIUJIKAN</div>
-                <p>{{ $schedule->description ?: 'Tidak ada keterangan materi.' }}</p>
-            </div>
+           <div class="schedule-details">
+    <div class="schedule-label">MATERI YANG DIUJIKAN</div>
+
+    @forelse ($schedule->materials as $material)
+        <p>• {{ $material->title }}</p>
+    @empty
+        <p>Belum ada materi yang dipilih.</p>
+    @endforelse
+
+    @if ($schedule->description)
+        <p>{{ $schedule->description }}</p>
+    @endif
+</div>
 
             <div class="schedule-right">
                 <span class="schedule-status {{ $statusClass }}">{{ $statusText }}</span>

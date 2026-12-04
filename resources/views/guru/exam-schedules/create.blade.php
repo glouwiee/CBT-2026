@@ -48,7 +48,11 @@
             <small class="field-error">{{ $message }}</small>
         @enderror
 
-        <label for="description">Materi yang Diujikan / Deskripsi</label>
+        @include('guru.exam-schedules.material-options', [
+    'selectedMaterials' => old('material_ids', [])
+        ])  
+
+        <label for="description">Deskripsi Tambahan</label>
         <textarea id="description" name="description" placeholder="Contoh: Präsens, Personalpronomen, Wortschatz: Familie &amp; Schule">{{ old('description') }}</textarea>
         @error('description')
             <small class="field-error">{{ $message }}</small>

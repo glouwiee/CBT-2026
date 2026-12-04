@@ -29,4 +29,11 @@ class Material extends Model
     {
         return $this->belongsTo(LanguageLevel::class);
     }
+    public function examSchedules()
+{
+    return $this->belongsToMany(
+        ExamSchedule::class,
+        'exam_material'
+    )->withTimestamps();
+}
 }

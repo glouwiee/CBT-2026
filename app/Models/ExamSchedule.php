@@ -22,4 +22,11 @@ class ExamSchedule extends Model
     {
         return $this->hasMany(ExamScore::class);
     }
+    public function materials()
+{
+    return $this->belongsToMany(
+        Material::class,
+        'exam_material'
+    )->withTimestamps();
+}
 }

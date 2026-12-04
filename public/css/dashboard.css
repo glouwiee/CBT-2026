@@ -3046,3 +3046,161 @@ body {
         font-size: 21px;
     }
 }
+/* TABEL PENGUMPULAN PR */
+
+.pr-table-panel {
+    width: 100%;
+    max-width: 100%;
+    padding: 20px;
+    border: 1px solid #e5e7eb;
+}
+
+.pr-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.pr-submission-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.pr-submission-table th {
+    background: #fafafa;
+    color: #777;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 14px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.pr-submission-table td {
+    padding: 16px 14px;
+    font-size: 13px;
+    color: #333;
+    border-bottom: 1px solid #eee;
+    vertical-align: top;
+}
+
+.pr-submission-table tbody tr:hover {
+    background: #fafafa;
+}
+
+.pr-student-nis {
+    font-size: 12px;
+    color: #777;
+    margin: 5px 0 0;
+}
+
+.pr-submission-table .pr-status {
+    display: inline-block;
+    white-space: nowrap;
+    font-size: 11px;
+    padding: 6px 10px;
+}
+
+.pr-submission-table .download-button,
+.pr-pagination .download-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 12px;
+    min-width: 0;
+    padding: 0 12px;
+    white-space: nowrap;
+}
+
+.pr-submission-table .download-button svg,
+.pr-pagination .download-button svg {
+    width: 14px;
+    height: 14px;
+}
+
+.pr-submission-table .pr-submitted-date {
+    font-size: 11px;
+    margin: 8px 0 0;
+}
+
+/* FORM PENILAIAN PR */
+
+.pr-grade-details summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    white-space: nowrap;
+    list-style: none;
+    cursor: pointer;
+}
+
+.pr-grade-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.pr-grade-details form {
+    width: 180px;
+    margin-top: 12px;
+}
+
+.pr-grade-details label {
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.pr-grade-details input,
+.pr-grade-details textarea {
+    width: 100%;
+    font-size: 13px;
+    padding: 8px 10px;
+    min-height: 36px;
+}
+
+.pr-grade-details textarea {
+    min-height: 80px;
+}
+
+.pr-grade-details button {
+    font-size: 12px;
+}
+
+/* PAGINATION PR */
+
+.pr-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.pr-pagination p {
+    margin: 0;
+    color: #777;
+    font-size: 13px;
+}
+
+.pr-pagination-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pr-pagination-buttons span {
+    font-size: 13px;
+    color: #333;
+}
+
+@media (max-width: 768px) {
+    .pr-table-panel {
+        padding: 14px;
+    }
+
+    .pr-pagination {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

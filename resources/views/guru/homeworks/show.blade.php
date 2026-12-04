@@ -101,14 +101,6 @@
 
 </div>
 
-@php
-    $totalStudents = $students->count();
-
-    $totalSubmitted = $students->filter(function ($student) use ($submissions) {
-        return $submissions->get($student->id)?->submitted_at !== null;
-    })->count();
-@endphp
-
 <div class="pr-summary">
 
     <div class="pr-summary-card">
@@ -132,114 +124,245 @@
     <h2>Pengumpulan Jawaban Siswa</h2>
 </div>
 
-@forelse ($students as $student)
+<div class="form-panel pr-table-panel">
 
-    @php
-        $submission = $submissions->get($student->id);
-    @endphp
+    <div class="pr-table-wrapper">
 
-    <div class="form-panel pr-student-card">
+        <table class="pr-submission-table">
 
-        <div class="pr-student-header">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama Siswa</th>
+                    <th>Kelas</th>
+                    <th>Status</th>
+                    <th>Jawaban</th>
+                    <th>Nilai</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
 
-            <div>
-                <h3>{{ $student->name }}</h3>
+            <tbody>
 
-                <p>
-                    NIS: {{ $student->nis ?? '-' }}
-                    · {{ $student->class_name ?? '-' }}
-                </p>
-            </div>
+                @forelse ($students as $student)
 
-            @if ($submission && $submission->submitted_at)
+                    @php
+                        $submission = $submissions->get($student->id);
+                    @endphp
 
-                @if ($submission->score !== null)
-                    <span class="pr-status submitted">
-                        Sudah Dinilai
-                    </span>
-                @else
-                    <span class="pr-status submitted">
-                        Sudah Mengumpulkan
-                    </span>
+                    <tr>
+
+                        <td>
+                            {{ $students->firstItem() + $loop->index }}
+                        </td>
+
+                        <td>
+                            <strong>{{ $student->name }}</strong>
+
+                            <p class="pr-student-nis">
+                                NIS: {{ $student->nis ?? '-' }}
+                            </p>
+                        </td>
+
+                        <td>
+                            {{ $student->class_name ?? '-' }}
+                        </td>
+
+                        <td>
+
+                            @if ($submission && $submission->submitted_at)
+
+                                @if ($submission->score !== null)
+
+                                    <span class="pr-status submitted">
+                                        Sudah Dinilai
+                                    </span>
+
+                                @else
+
+                                    <span class="pr-status submitted">
+                                        Sudah Mengumpulkan
+                                    </span>
+
+                                @endif
+
+                            @else
+
+                                <span class="pr-status pending">
+                                    Belum Mengumpulkan
+                                </span>
+
+                            @endif
+
+                        </td>
+
+                        <td>
+
+                            @if ($submission && $submission->submitted_at)
+
+                                @if ($submission->file_path)
+
+                                    <a href="{{ route('guru.homeworks.answer', $submission->id) }}"
+                                       target="_blank"
+                                       rel="noopener"
+                                       class="download-button">
+
+                                        <i data-lucide="image"></i>
+                                        Lihat Foto
+
+                                    </a>
+
+                                @endif
+
+                                <p class="pr-submitted-date">
+                                    {{ $submission->submitted_at->format('d/m/Y H:i') }}
+                                </p>
+
+                            @else
+
+                                —
+
+                            @endif
+
+                        </td>
+
+                        <td>
+
+                            @if ($submission && $submission->score !== null)
+
+                                {{ $submission->score + 0 }}
+
+                            @else
+
+                                —
+
+                            @endif
+
+                        </td>
+
+                        <td>
+
+                            @if ($submission && $submission->submitted_at)
+
+                                <details class="pr-grade-details">
+
+                                    <summary class="primary-button">
+
+                                        @if ($submission->score !== null)
+                                            Edit Nilai
+                                        @else
+                                            Beri Nilai
+                                        @endif
+
+                                    </summary>
+
+                                    <form action="{{ route('guru.homeworks.grade', $submission->id) }}"
+                                          method="POST">
+
+                                        @csrf
+                                        @method('PUT')
+
+                                        <label>Nilai (0–100)</label>
+
+                                        <input type="number"
+                                               name="score"
+                                               min="0"
+                                               max="100"
+                                               step="0.01"
+                                               value="{{ $submission->score }}"
+                                               placeholder="Masukkan nilai"
+                                               required>
+
+                                        <label>Feedback Guru</label>
+
+                                        <textarea name="feedback"
+                                                  rows="3"
+                                                  maxlength="2000"
+                                                  placeholder="Berikan komentar...">{{ $submission->feedback }}</textarea>
+
+                                        <button type="submit"
+                                                class="primary-button">
+                                            Simpan Nilai
+                                        </button>
+
+                                    </form>
+
+                                </details>
+
+                            @else
+
+                                —
+
+                            @endif
+
+                        </td>
+
+                    </tr>
+
+                @empty
+
+                    <tr>
+                        <td colspan="7">
+                            Belum ada siswa yang ditampilkan.
+                        </td>
+                    </tr>
+
+                @endforelse
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    @if ($students->total() > 0)
+
+        <div class="pr-pagination">
+
+            <p>
+                Menampilkan {{ $students->firstItem() }}
+                – {{ $students->lastItem() }}
+                dari {{ $students->total() }} siswa
+            </p>
+
+            <div class="pr-pagination-buttons">
+
+                @if (!$students->onFirstPage())
+
+                    <a href="{{ $students->previousPageUrl() }}"
+                       class="download-button">
+
+                        <i data-lucide="chevron-left"></i>
+                        Sebelumnya
+
+                    </a>
+
                 @endif
 
-            @else
-
-                <span class="pr-status pending">
-                    Belum Mengumpulkan
+                <span>
+                    {{ $students->currentPage() }}
+                    /
+                    {{ $students->lastPage() }}
                 </span>
 
-            @endif
+                @if ($students->hasMorePages())
+
+                    <a href="{{ $students->nextPageUrl() }}"
+                       class="download-button">
+
+                        Selanjutnya
+                        <i data-lucide="chevron-right"></i>
+
+                    </a>
+
+                @endif
+
+            </div>
 
         </div>
 
-        @if ($submission && $submission->submitted_at)
+    @endif
 
-            <p class="pr-submitted-date">
-                Dikumpulkan:
-                {{ $submission->submitted_at->format('d/m/Y H:i') }}
-            </p>
-
-            @if ($submission->file_path)
-
-                <a href="{{ route('guru.homeworks.answer', $submission->id) }}"
-                   target="_blank"
-                   rel="noopener">
-
-                    <img
-                        src="{{ route('guru.homeworks.answer', $submission->id) }}"
-                        alt="Jawaban PR siswa"
-                        class="pr-answer-image"
-                    >
-
-                </a>
-
-                <p>Klik foto untuk memperbesar jawaban.</p>
-
-            @endif
-
-            <form action="{{ route('guru.homeworks.grade', $submission->id) }}"
-                  method="POST">
-
-                @csrf
-                @method('PUT')
-
-                <label>Nilai (0–100)</label>
-
-                <input type="number"
-                       name="score"
-                       min="0"
-                       max="100"
-                       step="0.01"
-                       value="{{ $submission->score }}"
-                       placeholder="Masukkan nilai"
-                       required>
-
-                <label>Feedback Guru</label>
-
-                <textarea name="feedback"
-                          rows="3"
-                          maxlength="2000"
-                          placeholder="Berikan komentar atau saran...">{{ $submission->feedback }}</textarea>
-
-                <div class="form-actions">
-                    <button type="submit" class="primary-button">
-                        Simpan Nilai
-                    </button>
-                </div>
-
-            </form>
-
-        @endif
-
-    </div>
-
-@empty
-
-    <div class="form-panel">
-        <p>Belum ada siswa yang terdaftar.</p>
-    </div>
-
-@endforelse
+</div>
 
 @endsection

@@ -48,7 +48,14 @@
             <small class="field-error">{{ $message }}</small>
         @enderror
 
-        <label for="description">Materi yang Diujikan / Deskripsi</label>
+        @include('guru.exam-schedules.material-options', [
+            'selectedMaterials' => old(
+                'material_ids',
+                $schedule->materials->pluck('id')->toArray()
+            )
+        ])
+
+        <label for="description">Deskripsi Tambahan</label>
         <textarea id="description" name="description">{{ old('description', $schedule->description) }}</textarea>
         @error('description')
             <small class="field-error">{{ $message }}</small>
@@ -62,6 +69,7 @@
                     <small class="field-error">{{ $message }}</small>
                 @enderror
             </div>
+        </div>
 
         <div class="schedule-form-actions">
             <a href="{{ route('guru.exam-schedules.index') }}" class="schedule-cancel-btn">Batal</a>
